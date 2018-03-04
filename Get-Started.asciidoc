@@ -78,10 +78,98 @@ Hi|Hello|Editorial
 Who are you|I am a bot|Editorial
 ----
 
-
 Ex:
 
 [source,C#]
 ----
 var result = await qnaClient.DownloadKnowlegdeBase();
+----
+
+### **Train**
+
+The result is a class with status of sucess, error code and error message.
+
+Ex:
+
+[source,C#]
+----
+var feedbackRecords = new FeedbackRecords
+{
+    Records = new List<FeedbackRecord>
+    {
+        new FeedbackRecord
+        {
+            KnowledgeBaseQuestion = "questionBase",
+            KnowledgeBaseAnswer = "answerBase",
+            UserId = "userId",
+            UserQuestion = "userQuestion"
+        }
+    }
+};
+var result = await client.TrainKnowledgeBase(feedbackRecords);
+----
+
+### **Publish**
+
+The result is a class with status of sucess, error code and error message.
+
+Ex:
+
+[source,C#]
+----
+var result = await client.PublishKnowlegdeBase();
+----
+
+## **Alterations**
+### **Download**
+
+The result is a class with a list of words and yours alterations.
+
+Ex:
+
+[source,C#]
+----
+var result = await client.DownloadAlterations();
+----
+
+### **Update**
+
+The result is a class with status of sucess, error code and error message.
+
+Ex:
+
+[source,C#]
+----
+var updateAlterations = new UpdateAlterations
+{
+    Add = new List<WordAlterations>
+    {
+        new WordAlterations
+        {
+            Word = "newWord",
+            Alterations = new List<string>{"new", "list", "alterations"}
+        }
+    },
+    Delete = new List<WordAlterations>
+    {
+        new WordAlterations
+        {
+            Word = "oldWord",
+            Alterations = new List<string>{"delete", "list", "alterations"}
+        }
+    }
+};
+var res = await client.UpdateAlterations(updateAlterations);
+----
+
+## **Answer**
+### **Generate**
+
+You need passed uma question and a number of results, this number is 1 by default. The result is a class with a list answers, questions and a score corresponding to answer.
+
+Ex:
+
+[source,C#]
+----
+var res = await client.GenerateAnswer("your question", 5);
 ----
