@@ -165,7 +165,7 @@ var res = await qnaClient.UpdateAlterations(updateAlterations);
 ## **Answer**
 ### **Generate**
 
-You need passed uma question and a number of results, this number is 1 by default. The result is a class with a list answers, questions and a score corresponding to answer.
+You need pass a question and a number results, this number is 1 by default. The result is a class with a list answers, questions and a score corresponding to answer.
 
 Ex:
 
