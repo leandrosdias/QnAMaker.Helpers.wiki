@@ -1,4 +1,4 @@
-For all requests, you will need to instantiate the LuisProgClient class. If you will create a new Knowledge Base you need pass only your SubscriptionKey, for the others requests you need pass KnowledgeId too.
+For all requests, you will need to instantiate the QnAMakerClient class. If you will create a new Knowledge Base you need pass only your SubscriptionKey, for the others requests you need pass KnowledgeId too.
 
 **Use the namespace:** QnAMaker.Helpers
 
