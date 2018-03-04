@@ -106,7 +106,7 @@ var feedbackRecords = new FeedbackRecords
         }
     }
 };
-var result = await client.TrainKnowledgeBase(feedbackRecords);
+var result = await qnaClient.TrainKnowledgeBase(feedbackRecords);
 ----
 
 ### **Publish**
@@ -117,7 +117,7 @@ Ex:
 
 [source,C#]
 ----
-var result = await client.PublishKnowlegdeBase();
+var result = await qnaClient.PublishKnowlegdeBase();
 ----
 
 ## **Alterations**
@@ -129,7 +129,7 @@ Ex:
 
 [source,C#]
 ----
-var result = await client.DownloadAlterations();
+var result = await qnaClient.DownloadAlterations();
 ----
 
 ### **Update**
@@ -159,7 +159,7 @@ var updateAlterations = new UpdateAlterations
         }
     }
 };
-var res = await client.UpdateAlterations(updateAlterations);
+var res = await qnaClient.UpdateAlterations(updateAlterations);
 ----
 
 ## **Answer**
@@ -171,5 +171,5 @@ Ex:
 
 [source,C#]
 ----
-var res = await client.GenerateAnswer("your question", 5);
+var res = await qnaClient.GenerateAnswer("your question", 5);
 ----
